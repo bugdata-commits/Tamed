@@ -13,7 +13,6 @@ import {
   Mail,
   MapPin,
   Menu,
-  PackageCheck,
   PenLine,
   Phone,
   Sparkles,
@@ -93,6 +92,7 @@ const stats = [
 ];
 
 const logoSrc = `${import.meta.env.BASE_URL}tamed-marketers-logo.webp`;
+const heroImageSrc = `${import.meta.env.BASE_URL}tamed-marketers-hero.webp`;
 
 function Logo({ compact = false }: { compact?: boolean }) {
   return (
@@ -162,34 +162,23 @@ export default function Home() {
 
       <main>
         <section className="hero-section">
-          <div className="container hero-grid">
-            <div className="hero-copy">
-              <SectionLabel>Office · school · workplace</SectionLabel>
-              <h1>The essentials behind <em>your best work.</em></h1>
-              <p className="hero-intro">Quality stationery, smart furniture and practical supplies for the people and places that keep Bulawayo moving.</p>
-              <div className="hero-actions">
-                <button className="button button-primary" onClick={() => scrollTo("quote")}>Tell us what you need <ArrowUpRight size={17} /></button>
-                <button className="text-link" onClick={() => scrollTo("range")}>Explore the range <ArrowDownRight size={17} /></button>
+          <div className="hero-stage">
+            <img className="hero-image" src={heroImageSrc} alt="A shop worker arranging stationery among shelves of school and office supplies." width={1672} height={941} fetchPriority="high" />
+            <div className="hero-image-wash" aria-hidden="true" />
+            <div className="container hero-grid">
+              <div className="hero-copy">
+                <SectionLabel>Office · school · workplace</SectionLabel>
+                <h1>The essentials behind <em>your best work.</em></h1>
+                <p className="hero-intro">Quality stationery, smart furniture and practical supplies for the people and places that keep Bulawayo moving.</p>
+                <div className="hero-actions">
+                  <button className="button button-primary" onClick={() => scrollTo("quote")}>Tell us what you need <ArrowUpRight size={17} /></button>
+                  <button className="text-link" onClick={() => scrollTo("range")}>Explore the range <ArrowDownRight size={17} /></button>
+                </div>
+                <div className="hero-proof">
+                  <div className="proof-avatars" aria-hidden="true"><span>TM</span><span>BW</span><span>+</span></div>
+                  <p><strong>Built for real life.</strong><br />Serving schools, teams and businesses from the heart of Bulawayo.</p>
+                </div>
               </div>
-              <div className="hero-proof">
-                <div className="proof-avatars" aria-hidden="true"><span>TM</span><span>BW</span><span>+</span></div>
-                <p><strong>Built for real life.</strong><br />Serving schools, teams and businesses from the heart of Bulawayo.</p>
-              </div>
-            </div>
-            <div className="hero-art" aria-label="Tamed Marketers product categories">
-              <div className="art-orbit orbit-one" />
-              <div className="art-orbit orbit-two" />
-              <div className="hero-card card-back" />
-              <div className="hero-card card-mid" />
-              <div className="hero-card card-front">
-                <div className="card-topline"><span>TM / 001</span><span>Bulawayo</span></div>
-                <div className="card-symbol">T<span>M</span></div>
-                <div className="card-caption"><span>Make room</span><strong>for good work.</strong></div>
-                <div className="card-lines"><i /><i /><i /></div>
-              </div>
-              <div className="floating-note note-top"><span className="note-icon"><PackageCheck size={17} /></span><span><b>Quote-ready</b><small>Practical help, no fuss.</small></span></div>
-              <div className="floating-note note-bottom"><span className="note-number">02</span><span><b>Store locations</b><small>Right in central Bulawayo.</small></span></div>
-              <div className="art-logo"><img src={logoSrc} alt="Tamed Marketers official logo" /></div>
             </div>
           </div>
           <div className="hero-marquee" aria-hidden="true">
