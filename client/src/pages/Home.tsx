@@ -92,13 +92,12 @@ const stats = [
   { value: "01", label: "practical supply partner" },
 ];
 
+const logoSrc = `${import.meta.env.BASE_URL}tamed-marketers-logo.webp`;
+
 function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <a className={`brand ${compact ? "brand-compact" : ""}`} href="#top" aria-label="Tamed Marketers home">
-      <span className="brand-mark" aria-hidden="true">
-        <span>T</span>
-        <span>M</span>
-      </span>
+      <span className="brand-logo-wrap"><img src={logoSrc} alt="" /></span>
       <span className="brand-name">
         <strong>TAMED</strong>
         {!compact && <small>MARKETERS</small>}
@@ -190,7 +189,7 @@ export default function Home() {
               </div>
               <div className="floating-note note-top"><span className="note-icon"><PackageCheck size={17} /></span><span><b>Quote-ready</b><small>Practical help, no fuss.</small></span></div>
               <div className="floating-note note-bottom"><span className="note-number">02</span><span><b>Store locations</b><small>Right in central Bulawayo.</small></span></div>
-              <div className="art-stamp">GOOD<br />TOOLS<br /><span>GOOD WORK</span></div>
+              <div className="art-logo"><img src={logoSrc} alt="Tamed Marketers official logo" /></div>
             </div>
           </div>
           <div className="hero-marquee" aria-hidden="true">

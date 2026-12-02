@@ -5,18 +5,19 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --ink: #14233b;
-  --ink-deep: #0c1728;
-  --paper: #f6f5f1;
-  --paper-warm: #efeee8;
+  --ink: #0d2b73;
+  --ink-deep: #071942;
+  --paper: #f8faff;
+  --paper-warm: #fff8e8;
   --white: #ffffff;
-  --blue: #2855e8;
-  --blue-dark: #1535af;
-  --lime: #d9f25a;
-  --orange: #ff8a5b;
-  --violet: #bda7ff;
-  --line: rgba(20, 35, 59, .16);
-  --muted: #667083;
+  --blue: #1457d9;
+  --blue-dark: #0836a5;
+  --lime: #f4b90b;
+  --orange: #e52a2f;
+  --violet: #7226c9;
+  --cyan: #16b6c9;
+  --line: rgba(13, 43, 115, .16);
+  --muted: #59667e;
   --display: 'Fraunces', Georgia, serif;
   --sans: 'DM Sans', Arial, sans-serif;
   --mono: 'DM Mono', monospace;
@@ -44,12 +45,11 @@ button:not(:disabled), a[href] { cursor: pointer; }
 .site-header { background: rgba(246,245,241,.92); border-bottom: 1px solid var(--line); position: relative; z-index: 10; backdrop-filter: blur(14px); }
 .nav-wrap { min-height: 84px; display: flex; align-items: center; justify-content: space-between; }
 .brand { display: inline-flex; align-items: center; gap: 11px; }
-.brand-mark { width: 39px; height: 39px; border-radius: 10px; display: grid; grid-template-columns: 1fr 1fr; place-items: center; background: var(--blue); color: var(--white); font-family: var(--mono); font-size: 11px; letter-spacing: -.08em; transform: rotate(-8deg); box-shadow: 3px 3px 0 var(--lime); }
-.brand-mark span { transform: rotate(8deg); }
-.brand-mark span + span { margin-left: -4px; }
+.brand-logo-wrap { width: 43px; height: 47px; display: block; flex: none; overflow: hidden; background: var(--white); }
+.brand-logo-wrap img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .brand-name { display: flex; flex-direction: column; line-height: .88; letter-spacing: .1em; font-family: var(--mono); font-size: 16px; }
 .brand-name small { font-size: 8px; letter-spacing: .27em; margin-top: 4px; color: var(--blue); }
-.brand-compact .brand-mark { width: 33px; height: 33px; font-size: 10px; }
+.brand-compact .brand-logo-wrap { width: 38px; height: 42px; }
 .brand-compact .brand-name { font-size: 14px; }
 .main-nav { display: flex; align-items: center; gap: 30px; font-size: 13px; font-weight: 600; }
 .main-nav button { color: var(--muted); background: transparent; padding: 8px 0; transition: color .2s ease; }
@@ -106,8 +106,8 @@ button:not(:disabled), a[href] { cursor: pointer; }
 .note-top { top: 72px; right: 0; transform: rotate(4deg); }
 .note-bottom { bottom: 68px; left: 8px; transform: rotate(-5deg); }
 .note-number { font: 16px var(--mono); color: var(--blue); padding: 0 4px; }
-.art-stamp { position: absolute; z-index: 4; bottom: 35px; right: 24px; width: 80px; height: 80px; border: 1px solid var(--ink); border-radius: 50%; display: grid; place-content: center; text-align: center; transform: rotate(12deg); font: 9px/1.05 var(--mono); letter-spacing: .06em; }
-.art-stamp span { color: var(--blue); font-size: 7px; margin-top: 3px; }
+.art-logo { position: absolute; z-index: 4; bottom: 26px; right: 6px; width: 91px; height: 98px; padding: 5px; background: var(--white); box-shadow: 6px 7px 0 var(--lime); transform: rotate(7deg); }
+.art-logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 .hero-marquee { overflow: hidden; background: var(--blue); color: var(--white); margin-top: 44px; transform: rotate(-1.3deg) scale(1.03); }
 .marquee-track { display: flex; align-items: center; gap: 26px; width: max-content; padding: 17px 0; font: 12px var(--mono); letter-spacing: .17em; }
 .marquee-track b { color: var(--lime); font-size: 16px; }
@@ -239,7 +239,7 @@ button:not(:disabled), a[href] { cursor: pointer; }
   .announcement-inner { height: 35px; font-size: 9px; }
   .announcement-rule, .announcement a { display: none; }
   .nav-wrap { min-height: 72px; }
-  .brand-mark { width: 35px; height: 35px; }
+  .brand-logo-wrap { width: 37px; height: 41px; }
   .brand-name { font-size: 14px; }
   .brand-name small { font-size: 7px; }
   .menu-toggle { display: block; }
@@ -263,7 +263,7 @@ button:not(:disabled), a[href] { cursor: pointer; }
   .floating-note { transform: scale(.83); }
   .note-top { top: 32px; right: -20px; }
   .note-bottom { bottom: 31px; left: -20px; }
-  .art-stamp { bottom: 0; right: -3px; transform: scale(.75) rotate(12deg); }
+  .art-logo { bottom: 0; right: -3px; transform: scale(.75) rotate(7deg); }
   .hero-marquee { margin-top: 13px; }
   .trust-section { padding: 32px 0; }
   .trust-grid { gap: 12px; }
