@@ -16,6 +16,7 @@ import {
   PenLine,
   Phone,
   Sparkles,
+  Truck,
   Wrench,
   X,
 } from "lucide-react";
@@ -93,6 +94,8 @@ const stats = [
 
 const logoSrc = `${import.meta.env.BASE_URL}tamed-marketers-logo.webp`;
 const heroImageSrc = `${import.meta.env.BASE_URL}tamed-marketers-hero.webp`;
+const bondPaperImageSrc = `${import.meta.env.BASE_URL}type-a-bond-paper.webp`;
+const bondPaperEmailHref = `mailto:thesabambas@gmail.com?subject=${encodeURIComponent("Order enquiry — Type A bond paper")}&body=${encodeURIComponent("Hello Tamed Marketers,\n\nI would like to order Type A bond paper at $4.50 per ream.\nQuantity: \nPickup or delivery: \n\nPlease confirm availability and arrangements.")}`;
 
 function Logo({ compact = false }: { compact?: boolean }) {
   return (
@@ -149,6 +152,7 @@ export default function Home() {
         <div className="container nav-wrap">
           <Logo />
           <nav className={`main-nav ${menuOpen ? "is-open" : ""}`} aria-label="Main navigation">
+            <button onClick={() => scrollTo("shop")}>Shop</button>
             <button onClick={() => scrollTo("range")}>What we supply</button>
             <button onClick={() => scrollTo("story")}>Our approach</button>
             <button onClick={() => scrollTo("locations")}>Find a store</button>
@@ -191,6 +195,34 @@ export default function Home() {
             <p className="trust-kicker">Why Tamed</p>
             {stats.map((stat) => <div className="stat" key={stat.value}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
             <p className="trust-note">Small details. <br /><strong>Big difference.</strong></p>
+          </div>
+        </section>
+
+        <section className="section shop-section" id="shop">
+          <div className="container">
+            <div className="section-heading shop-heading">
+              <div><SectionLabel>Shop / Current listing</SectionLabel><h2>Everyday essentials,<br /><em>priced clearly.</em></h2></div>
+              <p>Browse the listed price, then call or email to place an order. We will confirm availability and arrangements with you.</p>
+            </div>
+            <article className="shop-product">
+              <div className="product-image-frame">
+                <img src={bondPaperImageSrc} alt="Type A A4 bond paper reams in red and white packaging." width={1024} height={768} loading="lazy" />
+              </div>
+              <div className="product-details">
+                <p className="product-category">Paper · office and school</p>
+                <h3>Type A bond paper</h3>
+                <p className="product-price"><strong>$4.50</strong><span>per ream</span></p>
+                <p className="product-order-note">Call or email to confirm availability and arrange your order.</p>
+                <div className="product-service-notes">
+                  <p><MapPin size={17} aria-hidden="true" /> Pickup can be arranged at Sterling Plaza or Royal Arcade.</p>
+                  <p><Truck size={17} aria-hidden="true" /> Large-order delivery for schools, companies and other organizations is available across Bulawayo.</p>
+                </div>
+                <div className="product-actions">
+                  <a className="button button-primary" href="tel:+263292260327">Call to order <Phone size={16} aria-hidden="true" /></a>
+                  <a className="product-email-link" href={bondPaperEmailHref}>Email an order enquiry <ArrowUpRight size={16} aria-hidden="true" /></a>
+                </div>
+              </div>
+            </article>
           </div>
         </section>
 
