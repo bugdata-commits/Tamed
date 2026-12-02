@@ -1,7 +1,6 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
 import Home from "./pages/Home";
@@ -14,16 +13,12 @@ import Home from "./pages/Home";
 
 function Router() {
   const basePath = import.meta.env.BASE_URL === "/" ? "" : import.meta.env.BASE_URL.replace(/\/$/, "");
+  const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
 
-  // make sure to consider authentication for certain routes
-  return (
-    <Switch>
-      <Route path={`${basePath}/`} component={Home} />
-      <Route path={`${basePath}/404`} component={NotFound} />
-      {/* Final fallback route */}
-      <Route component={NotFound} />
-    </Switch>
-  );
+  // GitHub Pages serves this SPA below /Tamed/. Resolve the homepage against
+  // the deployed base path before falling back to the shared not-found page.
+  if (currentPath === (basePath || "/")) return <Home />;
+  return <NotFound />;
 }
 
 // NOTE: About Theme
