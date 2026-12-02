@@ -96,6 +96,36 @@ const logoSrc = `${import.meta.env.BASE_URL}tamed-marketers-logo.webp`;
 const heroImageSrc = `${import.meta.env.BASE_URL}tamed-marketers-hero.webp`;
 const bondPaperImageSrc = `${import.meta.env.BASE_URL}type-a-bond-paper.webp`;
 const bondPaperEmailHref = `mailto:thesabambas@gmail.com?subject=${encodeURIComponent("Order enquiry — Type A bond paper")}&body=${encodeURIComponent("Hello Tamed Marketers,\n\nI would like to order Type A bond paper at $4.50 per ream.\nQuantity: \nPickup or delivery: \n\nPlease confirm availability and arrangements.")}`;
+const staplerProducts = [
+  {
+    name: "Deli 20-sheet desk stapler",
+    category: "Desktop · 20-sheet capacity",
+    price: "$3",
+    image: `${import.meta.env.BASE_URL}stapler-deli-20-sheet.webp`,
+    alt: "Black Deli desktop stapler with a staple remover and staples.",
+    width: 1500,
+    height: 1312,
+  },
+  {
+    name: "Heavy-duty long-arm stapler",
+    category: "Long-arm design",
+    price: "$15",
+    image: `${import.meta.env.BASE_URL}stapler-long-arm.webp`,
+    alt: "Black long-arm heavy-duty stapler shown in the uploaded product photo.",
+    width: 500,
+    height: 500,
+  },
+  {
+    name: "140-sheet heavy-duty stapler",
+    category: "Heavy duty · 140-sheet capacity",
+    price: "$20",
+    image: `${import.meta.env.BASE_URL}stapler-heavy-duty-140-sheet.webp`,
+    alt: "Black heavy-duty stapler with a visible 140-sheet capacity label.",
+    width: 401,
+    height: 399,
+  },
+];
+const staplerEmailHref = (name: string, price: string) => `mailto:thesabambas@gmail.com?subject=${encodeURIComponent(`Order enquiry — ${name}`)}&body=${encodeURIComponent(`Hello Tamed Marketers,\n\nI would like to enquire about the ${name} listed at ${price}.\nQuantity: \nPickup or delivery: \n\nPlease confirm availability and arrangements.`)}`;
 
 function Logo({ compact = false }: { compact?: boolean }) {
   return (
@@ -223,6 +253,30 @@ export default function Home() {
                 </div>
               </div>
             </article>
+            <div className="stapler-catalogue">
+              <div className="stapler-catalogue-heading">
+                <div><SectionLabel>Staplers / Current models</SectionLabel><h3>Staple the task at hand.</h3></div>
+                <p>Call or email to place an order. We will confirm availability and pickup or delivery arrangements.</p>
+              </div>
+              <div className="stapler-grid">
+                {staplerProducts.map((product) => (
+                  <article className="stapler-card" key={product.name}>
+                    <div className="stapler-card-image">
+                      <img src={product.image} alt={product.alt} width={product.width} height={product.height} loading="lazy" />
+                    </div>
+                    <div className="stapler-card-details">
+                      <p className="stapler-card-category">{product.category}</p>
+                      <h4>{product.name}</h4>
+                      <p className="stapler-card-price"><strong>{product.price}</strong><span>each</span></p>
+                      <div className="stapler-card-actions">
+                        <a className="button button-primary" href="tel:+263292260327">Call to order <Phone size={16} aria-hidden="true" /></a>
+                        <a className="product-email-link" href={staplerEmailHref(product.name, product.price)}>Email an order enquiry <ArrowUpRight size={16} aria-hidden="true" /></a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
