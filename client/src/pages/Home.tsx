@@ -94,13 +94,22 @@ const stats = [
 
 const logoSrc = `${import.meta.env.BASE_URL}tamed-marketers-logo.webp`;
 const heroImageSrc = `${import.meta.env.BASE_URL}tamed-marketers-hero.webp`;
-const bondPaperImageSrc = `${import.meta.env.BASE_URL}type-a-bond-paper.webp`;
-const bondPaperEmailHref = `mailto:thesabambas@gmail.com?subject=${encodeURIComponent("Order enquiry — Type A bond paper")}&body=${encodeURIComponent("Hello Tamed Marketers,\n\nI would like to order Type A bond paper at $4.50 per ream.\nQuantity: \nPickup or delivery: \n\nPlease confirm availability and arrangements.")}`;
-const staplerProducts = [
+const shopProducts = [
+  {
+    name: "Type A bond paper",
+    category: "Paper · office and school",
+    price: "$4.50",
+    unit: "per ream",
+    image: `${import.meta.env.BASE_URL}type-a-bond-paper.webp`,
+    alt: "Type A A4 bond paper reams in red and white packaging.",
+    width: 1024,
+    height: 768,
+  },
   {
     name: "Deli 20-sheet desk stapler",
     category: "Desktop · 20-sheet capacity",
     price: "$3",
+    unit: "each",
     image: `${import.meta.env.BASE_URL}stapler-deli-20-sheet.webp`,
     alt: "Black Deli desktop stapler with a staple remover and staples.",
     width: 1500,
@@ -110,22 +119,34 @@ const staplerProducts = [
     name: "Heavy-duty long-arm stapler",
     category: "Long-arm design",
     price: "$15",
+    unit: "each",
     image: `${import.meta.env.BASE_URL}stapler-long-arm.webp`,
     alt: "Black long-arm heavy-duty stapler shown in the uploaded product photo.",
     width: 500,
     height: 500,
   },
   {
-    name: "140-sheet heavy-duty stapler",
-    category: "Heavy duty · 140-sheet capacity",
-    price: "$20",
-    image: `${import.meta.env.BASE_URL}stapler-heavy-duty-140-sheet.webp`,
-    alt: "Black heavy-duty stapler with a visible 140-sheet capacity label.",
-    width: 401,
-    height: 399,
+    name: "Jotie box files",
+    category: "Filing · box files",
+    price: "$1.50",
+    unit: "each",
+    image: `${import.meta.env.BASE_URL}box-files.webp`,
+    alt: "Jotie box files in red, pink, purple, navy and green.",
+    width: 554,
+    height: 554,
+  },
+  {
+    name: "Manila sheets",
+    category: "Paper · coloured sheets",
+    price: "$0.20",
+    unit: "each",
+    image: `${import.meta.env.BASE_URL}manila-sheets.webp`,
+    alt: "Coloured Manila sheets arranged in a stack of assorted bright colours.",
+    width: 500,
+    height: 500,
   },
 ];
-const staplerEmailHref = (name: string, price: string) => `mailto:thesabambas@gmail.com?subject=${encodeURIComponent(`Order enquiry — ${name}`)}&body=${encodeURIComponent(`Hello Tamed Marketers,\n\nI would like to enquire about the ${name} listed at ${price}.\nQuantity: \nPickup or delivery: \n\nPlease confirm availability and arrangements.`)}`;
+const shopProductEmailHref = (name: string, price: string, unit: string) => `mailto:thesabambas@gmail.com?subject=${encodeURIComponent(`Order enquiry — ${name}`)}&body=${encodeURIComponent(`Hello Tamed Marketers,\n\nI would like to enquire about ${name} listed at ${price} ${unit}.\nQuantity: \nPickup or delivery: \n\nPlease confirm availability and arrangements.`)}`;
 
 function Logo({ compact = false }: { compact?: boolean }) {
   return (
@@ -232,50 +253,29 @@ export default function Home() {
           <div className="container">
             <div className="section-heading shop-heading">
               <div><SectionLabel>Shop / Current listing</SectionLabel><h2>Everyday essentials,<br /><em>priced clearly.</em></h2></div>
-              <p>Browse the listed price, then call or email to place an order. We will confirm availability and arrangements with you.</p>
+              <p>Browse the listed prices, then call or email to place an order. We will confirm availability and arrangements with you.</p>
             </div>
-            <article className="shop-product">
-              <div className="product-image-frame">
-                <img src={bondPaperImageSrc} alt="Type A A4 bond paper reams in red and white packaging." width={1024} height={768} loading="lazy" />
-              </div>
-              <div className="product-details">
-                <p className="product-category">Paper · office and school</p>
-                <h3>Type A bond paper</h3>
-                <p className="product-price"><strong>$4.50</strong><span>per ream</span></p>
-                <p className="product-order-note">Call or email to confirm availability and arrange your order.</p>
-                <div className="product-service-notes">
-                  <p><MapPin size={17} aria-hidden="true" /> Pickup can be arranged at Sterling Plaza or Royal Arcade.</p>
-                  <p><Truck size={17} aria-hidden="true" /> Large-order delivery for schools, companies and other organizations is available across Bulawayo.</p>
-                </div>
-                <div className="product-actions">
-                  <a className="button button-primary" href="tel:+263292260327">Call to order <Phone size={16} aria-hidden="true" /></a>
-                  <a className="product-email-link" href={bondPaperEmailHref}>Email an order enquiry <ArrowUpRight size={16} aria-hidden="true" /></a>
-                </div>
-              </div>
-            </article>
-            <div className="stapler-catalogue">
-              <div className="stapler-catalogue-heading">
-                <div><SectionLabel>Staplers / Current models</SectionLabel><h3>Staple the task at hand.</h3></div>
-                <p>Call or email to place an order. We will confirm availability and pickup or delivery arrangements.</p>
-              </div>
-              <div className="stapler-grid">
-                {staplerProducts.map((product) => (
-                  <article className="stapler-card" key={product.name}>
-                    <div className="stapler-card-image">
-                      <img src={product.image} alt={product.alt} width={product.width} height={product.height} loading="lazy" />
+            <div className="shop-product-grid">
+              {shopProducts.map((product) => (
+                <article className="shop-product-card" key={product.name}>
+                  <div className="shop-product-card-image">
+                    <img src={product.image} alt={product.alt} width={product.width} height={product.height} loading="lazy" />
+                  </div>
+                  <div className="shop-product-card-content">
+                    <p className="shop-product-card-category">{product.category}</p>
+                    <h3>{product.name}</h3>
+                    <p className="shop-product-card-price"><strong>{product.price}</strong><span>{product.unit}</span></p>
+                    <div className="shop-product-card-actions">
+                      <a className="button button-primary" href="tel:+263292260327">Call to order <Phone size={16} aria-hidden="true" /></a>
+                      <a className="product-email-link" href={shopProductEmailHref(product.name, product.price, product.unit)}>Email to order <ArrowUpRight size={16} aria-hidden="true" /></a>
                     </div>
-                    <div className="stapler-card-details">
-                      <p className="stapler-card-category">{product.category}</p>
-                      <h4>{product.name}</h4>
-                      <p className="stapler-card-price"><strong>{product.price}</strong><span>each</span></p>
-                      <div className="stapler-card-actions">
-                        <a className="button button-primary" href="tel:+263292260327">Call to order <Phone size={16} aria-hidden="true" /></a>
-                        <a className="product-email-link" href={staplerEmailHref(product.name, product.price)}>Email an order enquiry <ArrowUpRight size={16} aria-hidden="true" /></a>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
+                  </div>
+                </article>
+              ))}
+            </div>
+            <div className="shop-fulfilment-note">
+              <p><MapPin size={17} aria-hidden="true" /> Pickup can be arranged at Sterling Plaza or Royal Arcade.</p>
+              <p><Truck size={17} aria-hidden="true" /> Large-order delivery for schools, companies and other organizations is available across Bulawayo.</p>
             </div>
           </div>
         </section>
