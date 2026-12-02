@@ -5,7 +5,9 @@ import { useEffect } from "react";
 import { useLocation } from "wouter";
 
 // Hosting answers this path with HTTP 404 while still serving the app.
-const NOT_FOUND_PATH = "/404";
+const BASE_PATH = import.meta.env.BASE_URL === "/" ? "" : import.meta.env.BASE_URL.replace(/\/$/, "");
+const NOT_FOUND_PATH = `${BASE_PATH}/404`;
+const HOME_PATH = `${BASE_PATH}/`;
 
 // Render for unknown routes and for items the server confirmed missing (e.g. `/page/:id`).
 // The redirect is irreversible: never render while loading, on other errors, or before auth resolves.
@@ -27,7 +29,7 @@ export default function NotFound() {
   }, []);
 
   const handleGoHome = () => {
-    setLocation("/");
+    setLocation(HOME_PATH);
   };
 
   return (
