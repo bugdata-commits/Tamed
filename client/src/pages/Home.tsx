@@ -240,7 +240,7 @@ export default function Home() {
             <div className="marquee-track">
               {[0, 1].map((copy) => (
                 <div className="marquee-group" key={copy}>
-                  <span>STATIONERY</span><b>✳</b><span>SMART FURNITURE</span><b>✳</b><span>HARDWARE</span><b>✳</b><span>WORKPLACE SOLUTIONS</span><b>✳</b>
+                  <span>STATIONERY</span><b>✳</b><span>SCHOOL FURNITURE</span><b>✳</b><span>SMART FURNITURE</span><b>✳</b><span>HARDWARE</span><b>✳</b><span>WORKPLACE SOLUTIONS</span><b>✳</b>
                 </div>
               ))}
             </div>
