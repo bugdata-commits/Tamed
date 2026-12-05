@@ -266,6 +266,7 @@ button:not(:disabled), a[href] { cursor: pointer; }
   .hero-marquee { margin-top: 26px; }
   .shop-product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 34px; }
   .shop-fulfilment-note { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+  .footer-bottom { flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
 }
 
 @media (max-width: 640px) {
