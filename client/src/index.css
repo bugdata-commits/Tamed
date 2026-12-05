@@ -294,7 +294,7 @@ button:not(:disabled), a[href] { cursor: pointer; }
   .section-heading > p, .feature-intro > p { margin-top: 24px; }
   .category-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin-top: 48px; border-top: 0; }
   .category-card { min-width: 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 30px; grid-template-rows: auto auto 1fr; align-content: start; align-items: start; gap: 8px 4px; padding: 10px; border: 1px solid var(--line); background: var(--white); }
-  .category-card:nth-child(4), .category-card:nth-child(5) { grid-column: 2; }
+  .category-card:nth-child(n + 4) { grid-column: 1 / -1; grid-template-columns: 25px 36px minmax(0, 1fr) 36px; grid-template-rows: 1fr; align-items: center; gap: 10px; min-height: 82px; padding: 10px 12px; }
   .category-card:hover { padding: 10px; }
   .category-number { grid-column: 1; grid-row: 1; padding-top: 0; font-size: 10px; }
   .category-icon { grid-column: 1; grid-row: 2; width: 34px; height: 34px; }
@@ -302,6 +302,13 @@ button:not(:disabled), a[href] { cursor: pointer; }
   .category-copy h3 { font-size: 15px; line-height: 1.08; overflow-wrap: anywhere; }
   .category-copy p { display: -webkit-box; overflow: hidden; font-size: 9px; line-height: 1.25; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
   .circle-arrow { grid-column: 2; grid-row: 1; width: 30px; height: 30px; }
+  .category-card:nth-child(n + 4) .category-number { grid-column: auto; grid-row: auto; align-self: start; }
+  .category-card:nth-child(n + 4) .category-icon { grid-column: auto; grid-row: auto; }
+  .category-card:nth-child(n + 4) .category-copy { grid-column: auto; grid-row: auto; }
+  .category-card:nth-child(n + 4) .category-copy h3 { font-size: 16px; }
+  .category-card:nth-child(n + 4) .category-copy p { font-size: 10px; -webkit-line-clamp: 2; }
+  .category-card:nth-child(n + 4) .circle-arrow { grid-column: auto; grid-row: auto; width: 34px; height: 34px; }
+  .category-card:nth-child(n + 4):hover { padding: 10px 12px; }
   .feature-intro .section-label { margin-bottom: 20px; }
   .use-case-grid { grid-template-columns: 1fr; margin-top: 48px; }
   .use-case { min-height: 315px; }
