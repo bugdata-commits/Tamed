@@ -152,10 +152,7 @@ function Logo({ compact = false }: { compact?: boolean }) {
   return (
     <a className={`brand ${compact ? "brand-compact" : ""}`} href="#top" aria-label="Tamed Marketers home">
       <span className="brand-logo-wrap"><img src={logoSrc} alt="" /></span>
-      <span className="brand-name">
-        <strong>TAMED</strong>
-        {!compact && <small>MARKETERS</small>}
-      </span>
+      {!compact && <span className="brand-name"><strong>TAMED</strong><small>MARKETERS</small></span>}
     </a>
   );
 }
