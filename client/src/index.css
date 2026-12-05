@@ -310,8 +310,8 @@ button:not(:disabled), a[href] { cursor: pointer; }
   .category-card:nth-child(n + 4) .circle-arrow { grid-column: auto; grid-row: auto; width: 34px; height: 34px; }
   .category-card:nth-child(n + 4):hover { padding: 10px 12px; }
   .feature-intro .section-label { margin-bottom: 20px; }
-  .use-case-grid { grid-template-columns: 1fr; margin-top: 48px; }
-  .use-case { min-height: 315px; }
+  .use-case-grid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(86%, 320px); gap: 12px; margin-top: 48px; overflow-x: auto; padding-bottom: 10px; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+  .use-case { min-height: 315px; scroll-snap-align: start; }
   .use-case .section-label { margin-top: 44px; }
   .story-grid, .quote-grid { grid-template-columns: 1fr; gap: 56px; }
   .story-mark { width: 100px; height: 100px; right: 0; bottom: -36px; font-size: 29px; }
