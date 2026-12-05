@@ -167,6 +167,10 @@ function SectionLabel({ children, light = false }: { children: React.ReactNode; 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [shopPage, setShopPage] = useState(0);
+  const productsPerPage = 4;
+  const shopPageCount = Math.ceil(shopProducts.length / productsPerPage);
+  const visibleShopProducts = shopProducts.slice(shopPage * productsPerPage, (shopPage + 1) * productsPerPage);
 
   const scrollTo = (id: string) => {
     setMenuOpen(false);
@@ -262,7 +266,7 @@ export default function Home() {
               <p>Browse the listed prices, then call or email to place an order. We will confirm availability and arrangements with you.</p>
             </div>
             <div className="shop-product-grid">
-              {shopProducts.map((product) => (
+              {visibleShopProducts.map((product) => (
                 <article className="shop-product-card" key={product.name}>
                   <div className="shop-product-card-image">
                     <img src={product.image} alt={product.alt} width={product.width} height={product.height} loading="lazy" />
@@ -279,6 +283,11 @@ export default function Home() {
                 </article>
               ))}
             </div>
+            {shopPageCount > 1 && <nav className="shop-pagination" aria-label="Shop product pages">
+              <button type="button" className="shop-page-control" onClick={() => setShopPage((page) => Math.max(0, page - 1))} disabled={shopPage === 0} aria-label="Show previous products"><ChevronRight className="shop-page-previous-icon" size={16} aria-hidden="true" /> Previous</button>
+              <span className="shop-page-count" aria-live="polite">Page {shopPage + 1} of {shopPageCount}</span>
+              <button type="button" className="shop-page-control" onClick={() => setShopPage((page) => Math.min(shopPageCount - 1, page + 1))} disabled={shopPage >= shopPageCount - 1} aria-label="Show next products">Next <ChevronRight size={16} aria-hidden="true" /></button>
+            </nav>}
             <div className="shop-fulfilment-note">
               <p><MapPin size={17} aria-hidden="true" /> Pickup can be arranged at Sterling Plaza or Royal Arcade.</p>
               <p><Truck size={17} aria-hidden="true" /> Large-order delivery for schools, companies and other organizations is available across Bulawayo.</p>

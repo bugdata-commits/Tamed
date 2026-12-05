@@ -129,7 +129,13 @@ button:not(:disabled), a[href] { cursor: pointer; }
 .shop-fulfilment-note { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 26px; padding: 18px 20px; border: 1px solid var(--line); background: var(--paper); }
 .shop-fulfilment-note p { display: flex; align-items: flex-start; gap: 10px; margin: 0; color: var(--ink); font-size: 12px; line-height: 1.5; }
 .shop-fulfilment-note svg { flex: none; margin-top: 1px; color: var(--blue); }
-.main-nav button:focus-visible, .shop-product-card-actions a:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+.shop-pagination { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 24px; }
+.shop-page-control { min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 14px; border: 1px solid var(--line); background: var(--white); color: var(--ink); font-size: 12px; font-weight: 700; }
+.shop-page-control:not(:disabled):hover { background: var(--paper); border-color: var(--blue); }
+.shop-page-control:disabled { opacity: .45; cursor: not-allowed; }
+.shop-page-previous-icon { transform: rotate(180deg); }
+.shop-page-count { color: var(--muted); font: 11px var(--mono); }
+.main-nav button:focus-visible, .shop-product-card-actions a:focus-visible, .shop-page-control:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
 
 .section { padding: 135px 0; }
 .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 50px; }
@@ -310,9 +316,18 @@ button:not(:disabled), a[href] { cursor: pointer; }
   .category-card:nth-child(n + 4) .circle-arrow { grid-column: auto; grid-row: auto; width: 34px; height: 34px; }
   .category-card:nth-child(n + 4):hover { padding: 10px 12px; }
   .feature-intro .section-label { margin-bottom: 20px; }
-  .use-case-grid { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: min(86%, 320px); gap: 12px; margin-top: 48px; overflow-x: auto; padding-bottom: 10px; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
-  .use-case { min-height: 315px; scroll-snap-align: start; }
-  .use-case .section-label { margin-top: 44px; }
+  .use-case-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 34px; }
+  .use-case { min-width: 0; min-height: 278px; padding: 11px; }
+  .use-case-top { align-items: center; }
+  .use-case-top svg { width: 16px; height: 16px; }
+  .use-case-index { width: 24px; height: 24px; font-size: 10px; }
+  .use-case .section-label { gap: 4px; margin-top: 20px; margin-bottom: 9px; font-size: 7px; line-height: 1.25; letter-spacing: .08em; }
+  .use-case .section-label::before { width: 12px; flex: none; }
+  .use-case h3 { font-size: 16px; line-height: 1.02; overflow-wrap: anywhere; }
+  .use-case p { display: -webkit-box; overflow: hidden; margin-top: 8px; font-size: 9px; line-height: 1.3; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
+  .use-case ul { gap: 4px; font-size: 8px; line-height: 1.2; }
+  .use-case li { align-items: flex-start; gap: 4px; }
+  .use-case li svg { width: 12px; height: 12px; margin-top: 1px; }
   .story-grid, .quote-grid { grid-template-columns: 1fr; gap: 56px; }
   .story-mark { width: 100px; height: 100px; right: 0; bottom: -36px; font-size: 29px; }
   .story-mark span { font-size: 18px; margin-top: 20px; }
