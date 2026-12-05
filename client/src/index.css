@@ -332,10 +332,23 @@ button:not(:disabled), a[href] { cursor: pointer; }
   .story-mark { width: 100px; height: 100px; right: 0; bottom: -36px; font-size: 29px; }
   .story-mark span { font-size: 18px; margin-top: 20px; }
   .story-copy .story-lead { font-size: 21px; }
-  .quote-section { padding: 80px 0; }
-  .quote-form { padding: 22px 18px; }
-  .form-row { grid-template-columns: 1fr; gap: 0; }
-  .form-footer { align-items: flex-start; flex-direction: column; gap: 13px; }
+  .quote-section { padding: 54px 0 60px; }
+  .quote-section::before { display: none; }
+  .quote-grid { gap: 24px; }
+  .quote-copy .section-label { margin-bottom: 10px; font-size: 9px; }
+  .quote-copy h2 { font-size: clamp(32px, 9vw, 42px); line-height: 1.05; }
+  .quote-copy > p { max-width: 360px; margin: 13px 0 14px; font-size: 12px; line-height: 1.4; }
+  .contact-mini { flex-direction: row; flex-wrap: wrap; gap: 8px 14px; }
+  .contact-mini a { gap: 6px; font-size: 10px; }
+  .contact-mini svg { width: 14px; height: 14px; }
+  .quote-form { padding: 16px 14px; }
+  .quote-form label { gap: 5px; margin-bottom: 12px; font-size: 9px; letter-spacing: .09em; }
+  .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .quote-form input, .quote-form select, .quote-form textarea { padding: 7px 0; font-size: 13px; }
+  .form-footer { align-items: center; flex-direction: row; flex-wrap: wrap; gap: 9px; margin-top: 4px; }
+  .form-footer .button { min-height: 44px; padding: 11px 14px; font-size: 12px; }
+  .form-footer span { max-width: 170px; font-size: 9px; }
+  .form-success { margin-top: 10px; font-size: 11px; }
   .locations-heading { display: block; }
   .location-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 32px; }
   .location-card { min-height: 0; }

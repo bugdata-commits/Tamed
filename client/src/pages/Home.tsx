@@ -338,11 +338,11 @@ export default function Home() {
 
         <section className="quote-section" id="quote">
           <div className="container quote-grid">
-            <div className="quote-copy"><SectionLabel light>04 / Let's make a list</SectionLabel><h2>Tell us what<br /><em>good work needs.</em></h2><p>Share the essentials, the wish list or the whole project. We will help you take the next practical step.</p><div className="contact-mini"><a href="mailto:thesabambas@gmail.com"><Mail size={16} /> thesabambas@gmail.com</a><a href="tel:+263292260327"><Phone size={16} /> +263 29 226 0327</a></div></div>
+            <div className="quote-copy"><SectionLabel light>04 / Get a quote</SectionLabel><h2>Request a <em>quote.</em></h2><p>Tell us what you need. We’ll help with a practical quote.</p><div className="contact-mini"><a href="mailto:thesabambas@gmail.com"><Mail size={16} /> thesabambas@gmail.com</a><a href="tel:+263292260327"><Phone size={16} /> +263 29 226 0327</a></div></div>
             <form className="quote-form" onSubmit={handleSubmit}>
-              <div className="form-row"><label>Name<input name="name" placeholder="Your name" required /></label><label>Phone or email<input name="contact" placeholder="How can we reach you?" required /></label></div>
+              <div className="form-row"><label>Name<input name="name" placeholder="Your name" required /></label><label>Phone or email<input name="contact" placeholder="Phone or email" required /></label></div>
               <label>What are you sourcing?<select name="enquiry" defaultValue=""><option value="" disabled>Select an enquiry type</option><option>Office stationery</option><option>School stationery</option><option>Smart furniture</option><option>Hardware supplies</option><option>Workplace solution</option><option>Something else</option></select></label>
-              <label>Tell us a little more<textarea name="details" rows={4} placeholder="Quantities, timing, or the kind of help you need..." /></label>
+              <label>Tell us a little more<textarea name="details" rows={3} placeholder="Quantities, timing, or the kind of help you need..." /></label>
               <div className="form-footer"><button className="button button-light" type="submit">Send enquiry <ArrowUpRight size={17} /></button><span>We will open your email app with the details ready to send.</span></div>
               {submitted && <p className="form-success"><Check size={15} /> Your email draft is ready — thank you.</p>}
             </form>
