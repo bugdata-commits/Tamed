@@ -337,13 +337,15 @@ button:not(:disabled), a[href] { cursor: pointer; }
   .form-row { grid-template-columns: 1fr; gap: 0; }
   .form-footer { align-items: flex-start; flex-direction: column; gap: 13px; }
   .locations-heading { display: block; }
-  .location-grid { grid-template-columns: 1fr; margin-top: 47px; }
-  .location-primary, .location-secondary { grid-template-columns: 1fr; }
-  .location-map-art { min-height: 220px; }
-  .location-secondary { min-height: 330px; }
-  .location-badge { border-left: 0; border-top: 1px solid rgba(20,35,59,.2); min-height: 100px; flex-direction: row; }
-  .location-info { padding: 26px 22px; min-height: 250px; }
-  .location-info h3, .location-secondary .location-info h3 { margin-top: 35px; }
+  .location-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 32px; }
+  .location-card { min-height: 0; }
+  .location-primary, .location-secondary { grid-template-columns: minmax(0, 1fr); }
+  .location-map-art, .location-badge { display: none; }
+  .location-info { min-width: 0; min-height: 218px; padding: 16px 12px; }
+  .location-tag { font-size: 8px; line-height: 1.35; letter-spacing: .06em; }
+  .location-info h3, .location-secondary .location-info h3 { margin: 24px 0 8px; font-size: 20px; line-height: 1.05; overflow-wrap: anywhere; }
+  .location-info p { font-size: 11px; line-height: 1.4; }
+  .location-info .text-link { gap: 4px; margin-top: 18px; padding: 4px 0; font-size: 10px; }
   .footer-main { min-height: 250px; flex-direction: column; align-items: flex-start; justify-content: center; gap: 29px; }
   .footer-statement { margin-left: 0; }
   .footer-bottom { flex-wrap: wrap; gap: 13px; line-height: 1.4; }
